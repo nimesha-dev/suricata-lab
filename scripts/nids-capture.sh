@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ~/Desktop/suricata-lab/nids-capture.sh
+# scripts/nids-capture.sh
 # One-shot interactive NIDS capture: interface + Kafka target + duration.
 set -euo pipefail
 

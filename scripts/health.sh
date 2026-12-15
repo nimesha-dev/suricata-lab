@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# ~/Desktop/suricata-lab/health.sh — one-shot state check
+# scripts/health.sh — one-shot state check
 set +e
 echo "=== Suricata config ==="
-suricata -T -c ~/Desktop/suricata-lab/config/suricata.yaml 2>&1 | tail -1
+sudo suricata -T -c ~/Desktop/suricata-lab/config/suricata.yaml 2>&1 | tail -1
 echo "=== Filebeat ==="
 systemctl is-active filebeat
 echo "=== Kafka container ==="
