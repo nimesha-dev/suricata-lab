@@ -1,0 +1,12 @@
+# Local custom signatures — SIDs 1,000,001–1,000,003
+# Maintained by this lab. ET Open rules are fetched separately via suricata-update
+# and are NOT committed to this repository.
+
+# Suspicious outbound connection to TCP/4444 (common reverse-shell / C2 port)
+alert tcp any any -> any 4444 (msg:"LOCAL Suspicious outbound connection to TCP 4444 (possible reverse shell)"; flow:established,to_server; sid:1000001; rev:1; classtype:targeted-activity;)
+
+# DNS query for a .onion domain (Tor hidden service)
+alert dns any any -> any any (msg:"LOCAL DNS query for .onion domain (Tor hidden service)"; dns.query; content:".onion"; endswith; nocase; sid:1000002; rev:1; classtype:policy-violation;)
+
+# Cleartext Telnet connection attempt
+alert tcp any any -> any 23 (msg:"LOCAL Telnet connection attempt (cleartext protocol)"; flow:established,to_server; sid:1000003; rev:1; classtype:attempted-recon;)

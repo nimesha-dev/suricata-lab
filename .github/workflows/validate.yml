@@ -1,0 +1,31 @@
+name: Validate Suricata config
+
+on: [push, pull_request]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Suricata (OISF stable PPA)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y software-properties-common
+          sudo add-apt-repository -y ppa:oisf/suricata-stable
+          sudo apt-get update
+          sudo apt-get install -y suricata
+          suricata -V
+
+      - name: Repoint lab paths to workspace
+        run: |
+          sed -i "s|/home/nimesha/Desktop/suricata-lab|${GITHUB_WORKSPACE}|g" config/suricata.yaml
+          mkdir -p logs cache/sgh
+          chmod 644 config/suricata.yaml
+
+      - name: Stub ET Open ruleset (not fetched in CI)
+        run: |
+          printf '%s\n' 'alert ip any any -> any any (msg:"CI stub rule"; sid:9999001; rev:1;)' > rules/suricata.rules
+
+      - name: Validate configuration
+        run: suricata -T -c config/suricata.yaml

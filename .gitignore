@@ -1,0 +1,31 @@
+# ── Runtime output ─────────────────────────────────────────
+logs/
+*.log
+eve.json
+fast.log
+stats.log
+
+# ── Suricata runtime / cache ───────────────────────────────
+.suricata-update/
+cache/
+*.cache
+
+# ── Last-run state ─────────────────────────────────────────
+.nids-state
+
+# ── Packet captures ────────────────────────────────────────
+*.pcap
+*.pcapng
+!pcaps/loopback.pcap
+
+# ── Large downloaded ruleset (fetched via suricata-update) ─
+rules/suricata.rules
+rules/classification.config
+
+# ── Editor / Python ────────────────────────────────────────
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.idea/
+.DS_Store
