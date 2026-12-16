@@ -1,0 +1,7 @@
+# Custom web-attack rule — prototype pollution (constructor variants only)
+# SID 9000004 (free range; verified no collision)
+# NOT duplicated: ET sid:19555 (__proto__ in http.uri) and sid:19556
+# (__proto__ in http.request_body) already cover __proto__ — this rule
+# covers the uncovered constructor.prototype / constructor[prototype] forms.
+
+alert http any any -> any any (msg:"HTTP Prototype Pollution via constructor.prototype in request body"; flow:established,to_server; http.method; content:"POST"; http.request_body; pcre:"/constructor\s*(?:\.\s*prototype|\[\s*prototype\s*\])/i"; classtype:web-application-attack; sid:9000004; rev:1;)
