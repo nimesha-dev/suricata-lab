@@ -27,5 +27,13 @@ jobs:
         run: |
           printf '%s\n' 'alert ip any any -> any any (msg:"CI stub rule"; sid:9999001; rev:1;)' > rules/suricata.rules
 
+      - name: Stub gitignored custom rule files (not in checkout)
+        run: |
+          mkdir -p rules/datasets
+          touch rules/custom-web-huntingyuk.rules
+          touch rules/custom-web-daffainfo.rules
+          [ -f rules/local.rules ] || touch rules/local.rules
+          [ -f rules/datasets/badja3.lst ] || touch rules/datasets/badja3.lst
+
       - name: Validate configuration
         run: suricata -T -c config/suricata.yaml
