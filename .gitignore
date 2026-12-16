@@ -22,6 +22,13 @@ cache/
 rules/suricata.rules
 rules/classification.config
 
+# ── Cloned rule sources + generated custom web-attack rules ──
+# (regenerate per docs/web-attack-rules.md; badja3.lst stays tracked)
+rules-huntingyuk/
+rules-daffainfo/
+rules/custom-web-huntingyuk.rules
+rules/custom-web-daffainfo.rules
+
 # ── Editor / Python ────────────────────────────────────────
 __pycache__/
 *.pyc

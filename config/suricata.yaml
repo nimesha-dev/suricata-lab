@@ -2339,6 +2339,8 @@ napatech:
 default-rule-path: /home/nimesha/Desktop/suricata-lab/rules
 
 rule-files:
+  - custom-web-daffainfo.rules
+  - custom-web-huntingyuk.rules
   - suricata.rules
   - local.rules
 
