@@ -1,0 +1,12 @@
+# Custom web-attack rules — GraphQL abuse + NoSQL injection
+# SIDs 9000001-9000003 (free range; verified no collision)
+# Complements: ET sid:2033603 (GraphQL introspection), ET sid:2019460 ([$ne] in URI),
+# daffainfo 51300001/04/06/08 (NoSQL operators, no endpoint constraint).
+
+alert http any any -> any any (msg:"GRAPHQL NoSQL operator injection attempt"; flow:established,to_server; http.method; content:"POST"; http.uri; content:"/graphql"; http.request_body; content:"$ne"; nocase; content:"$where"; nocase; classtype:web-application-attack; sid:9000001; rev:1;)
+
+alert http any any -> any any (msg:"GRAPHQL introspection plus mutation in single body"; flow:established,to_server; http.method; content:"POST"; http.uri; content:"/graphql"; http.request_body; content:"__schema"; content:"mutation"; classtype:web-application-attack; sid:9000002; rev:1;)
+
+alert http any any -> any any (msg:"GRAPHQL deep nested query or IntrospectionQuery abuse"; flow:established,to_server; http.method; content:"POST"; http.uri; content:"/graphql"; http.request_body; pcre:"/\x7b[^\x7b\x7d]*\x7b[^\x7b\x7d]*\x7b[^\x7b\x7d]*\x7b[^\x7b\x7d]*\x7b[^\x7b\x7d]*\x7b|\x22query\x22\s*:\s*\x22(?:query\s+)?IntrospectionQuery/i"; classtype:web-application-attack; sid:9000003; rev:2;)
+
+alert http any any -> any any (msg:"GRAPHQL NoSQL operator injection attempt ($gt/$lt/$in/$nin)"; flow:established,to_server; http.method; content:"POST"; http.uri; content:"/graphql"; http.request_body; content:"$gt"; nocase; pcre:"/\x22\$(gt|lt|in|nin)\x22\s*:/i"; classtype:web-application-attack; sid:9000006; rev:1;)

@@ -1,0 +1,9 @@
+# Custom web-attack rule — HTTP request smuggling (generic CL+TE)
+# SID 9000005 (free range; verified no collision)
+# ET has NO active generic CL+TE rule: the two "HTTP Request Smuggling
+# Attempt" rules (Double Content-Length / Two Transfer-Encoding) are
+# commented out in suricata.rules; remaining ET smuggling rules are
+# CVE-specific (F5 AJP, Apache CVE-2023-25690, H2C, SAML).
+# Note: Suricata 8 keyword is http.request_header (singular).
+
+alert http any any -> any any (msg:"HTTP Request Smuggling attempt Content-Length and Transfer-Encoding together"; flow:established,to_server; http.request_header; content:"Content-Length"; nocase; http.request_header; content:"Transfer-Encoding"; nocase; classtype:web-application-attack; sid:9000005; rev:1;)

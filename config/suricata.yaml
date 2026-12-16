@@ -2341,6 +2341,9 @@ default-rule-path: /home/nimesha/Desktop/suricata-lab/rules
 rule-files:
   - custom-web-daffainfo.rules
   - custom-web-huntingyuk.rules
+  - custom-web-graphql-nosql.rules
+  - custom-web-prototype.rules
+  - custom-web-smuggling.rules
   - suricata.rules
   - local.rules
 
